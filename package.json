@@ -1,0 +1,26 @@
+{
+  "name": "wechat-local-agent",
+  "version": "0.1.0",
+  "description": "Local-first AI agent toolkit for WeChat history, powered by wx-cli.",
+  "type": "module",
+  "bin": {
+    "wxla": "./bin/wxla.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/wxla.js && node --check src/cli.js && node --check src/mcp/server.js"
+  },
+  "keywords": [
+    "wechat",
+    "wx-cli",
+    "ai-agent",
+    "mcp",
+    "local-first",
+    "privacy"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

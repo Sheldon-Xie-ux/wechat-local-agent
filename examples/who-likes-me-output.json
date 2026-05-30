@@ -1,0 +1,25 @@
+{
+  "type": "who_likes_me",
+  "generatedAt": "2026-05-30T00:00:00.000Z",
+  "analyzedContacts": 3,
+  "candidates": [
+    {
+      "name": "Alice",
+      "score": 86,
+      "category": "long_term_high_signal",
+      "incomingCount": 320,
+      "totalMessages": 650,
+      "spanDays": 420,
+      "signals": [
+        "active_incoming",
+        "long_term",
+        "care",
+        "private_life",
+        "late_night"
+      ],
+      "evidence": [
+        "2026-05-20 23:10 Alice: remember to sleep early"
+      ]
+    }
+  ]
+}

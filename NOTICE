@@ -1,0 +1,10 @@
+wechat-local-agent
+
+This project is an independent local-first AI agent toolkit that can call the
+wx command provided by jackwener/wx-cli when it is installed on the user's
+machine.
+
+wx-cli is developed by jackwener and licensed under Apache-2.0:
+https://github.com/jackwener/wx-cli
+
+This repository does not vendor or copy wx-cli source code.
