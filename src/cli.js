@@ -6,7 +6,7 @@ import { groupDigest } from './reports/group-digest.js';
 import { summarizeContact } from './reports/contact-summary.js';
 import { whoLikesMe } from './reports/who-likes-me.js';
 import { runMcpServer } from './mcp/server.js';
-import { runWxJson } from './wx.js';
+import { runWxInteractive, runWxJson } from './wx.js';
 
 export async function main(argv) {
   const command = argv[0] || 'help';
@@ -21,6 +21,11 @@ export async function main(argv) {
     const { flags } = parseArgs(rest);
     const payload = await runWxJson(['sessions', '-n', String(flags.limit || flags.n || 20)]);
     print(payload, flags);
+    return;
+  }
+
+  if (command === 'init') {
+    await runWxInteractive(['init', ...rest]);
     return;
   }
 
@@ -96,6 +101,7 @@ function helpText() {
 Local-first AI agent toolkit for WeChat history.
 
 Commands:
+  wxla init
   wxla sessions [--limit 20]
   wxla history <chat> [--limit 200]
   wxla export [--limit 30] [--message-limit 500] [--out data/exports]
@@ -104,8 +110,8 @@ Commands:
   wxla group-digest <group> [--limit 1000] [--redact]
   wxla mcp
 
-Prerequisite:
-  npm install -g @jackwener/wx-cli
-  wx init
+Install:
+  npm install -g wechat-local-agent
+  wxla init
 `;
 }

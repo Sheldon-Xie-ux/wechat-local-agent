@@ -2,7 +2,7 @@
 
 把你的本地微信聊天记录变成私有 AI 记忆库。
 
-`wechat-local-agent` 是一个本地优先的 AI Agent 工具箱。它不复制 `wx-cli` 的源码，而是在用户本机已经安装 [`jackwener/wx-cli`](https://github.com/jackwener/wx-cli) 的前提下，调用本地 `wx` 命令，然后提供更适合 AI Agent 和普通场景的报告、隐私脱敏、MCP 工具。
+`wechat-local-agent` 是一个本地优先的 AI Agent 工具箱。它不复制 `wx-cli` 的源码，而是把 [`jackwener/wx-cli`](https://github.com/jackwener/wx-cli) 作为 npm 依赖随本项目一起安装，然后提供更适合 AI Agent 和普通场景的报告、隐私脱敏、MCP 工具。
 
 ## 这个项目解决什么问题
 
@@ -20,7 +20,7 @@
 ## 功能
 
 - 本地运行，默认不上传原始聊天记录
-- 兼容 `wx-cli`，直接调用本机 `wx` 命令
+- 内置安装 `wx-cli` 依赖，用户不需要单独执行 `npm install -g @jackwener/wx-cli`
 - CLI 命令：
   - `wxla sessions`
   - `wxla history`
@@ -40,18 +40,14 @@
 
 ## 安装
 
-先安装底层 `wx-cli`：
-
-```bash
-npm install -g @jackwener/wx-cli
-wx init
-```
-
-再安装本项目：
+安装本项目：
 
 ```bash
 npm install -g wechat-local-agent
+wxla init
 ```
+
+`wxla init` 会调用随本项目安装的底层 `wx-cli` 初始化流程。用户不需要单独安装 `wx-cli`，但本地读取微信数据仍然可能需要系统权限、微信保持登录、macOS 管理员密码或 Windows 权限确认。
 
 本地开发：
 
@@ -138,4 +134,3 @@ wxla group-digest "AI 创业群" --limit 1000 --redact
 ## 许可证
 
 Apache-2.0。
-

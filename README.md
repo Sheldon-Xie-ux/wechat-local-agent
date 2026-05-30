@@ -2,7 +2,7 @@
 
 Turn your local WeChat history into a private AI memory layer.
 
-`wechat-local-agent` is a local-first toolkit for developers and AI agents. It uses the `wx` command from [`jackwener/wx-cli`](https://github.com/jackwener/wx-cli) when installed, then adds agent-friendly reports, privacy redaction, and a small MCP-compatible stdio server.
+`wechat-local-agent` is a local-first toolkit for developers and AI agents. It bundles [`jackwener/wx-cli`](https://github.com/jackwener/wx-cli) as an npm dependency, then adds agent-friendly reports, privacy redaction, and a small MCP-compatible stdio server.
 
 > This project does not vendor or copy `wx-cli` source code. It is an independent wrapper and application layer.
 
@@ -22,7 +22,7 @@ This project keeps that workflow local by default.
 ## Features
 
 - Local-first: raw chat history stays on your machine.
-- Compatible with `wx-cli`: calls the local `wx` binary instead of reimplementing database decryption.
+- Bundled `wx-cli`: users install this package, then run `wxla init`; no separate `wx-cli` install command is needed.
 - Agent-ready CLI: `wxla sessions`, `wxla history`, `wxla export`, `wxla who-likes-me`.
 - Built-in reports:
   - `who-likes-me`: relationship signal ranking for exported private chats.
@@ -34,18 +34,14 @@ This project keeps that workflow local by default.
 
 ## Install
 
-Prerequisite:
-
-```bash
-npm install -g @jackwener/wx-cli
-wx init
-```
-
 Install this toolkit:
 
 ```bash
 npm install -g wechat-local-agent
+wxla init
 ```
+
+`wxla init` runs the bundled `wx-cli` initialization flow. On macOS and Windows, the underlying local WeChat access step may still require OS permissions, WeChat being open, or an administrator password. The user does not need to install `wx-cli` separately.
 
 For local development:
 
@@ -133,7 +129,7 @@ wechat-local-agent
       +-- MCP stdio tools
       |
       v
-local wx command from jackwener/wx-cli
+bundled wx command from jackwener/wx-cli
       |
       v
 local WeChat database cache
@@ -176,4 +172,3 @@ This tool is for personal data portability, local search, and research on your o
 ## License
 
 Apache-2.0.
-

@@ -22,5 +22,8 @@
   "license": "Apache-2.0",
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@jackwener/wx-cli": "^0.3.0"
   }
 }
